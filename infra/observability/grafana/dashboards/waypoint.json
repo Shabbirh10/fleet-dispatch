@@ -1,0 +1,72 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 1,
+  "links": [],
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "HTTP requests / sec by status",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "reqps"}, "overrides": []},
+      "targets": [{"expr": "sum by (status) (rate(waypoint_http_requests_total[5m]))", "legendFormat": "{{status}}", "refId": "A"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "Dispatch latency p95 / p99",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "s"}, "overrides": []},
+      "targets": [
+        {"expr": "histogram_quantile(0.95, sum by (le) (rate(waypoint_dispatch_latency_seconds_bucket[5m])))", "legendFormat": "p95", "refId": "A"},
+        {"expr": "histogram_quantile(0.99, sum by (le) (rate(waypoint_dispatch_latency_seconds_bucket[5m])))", "legendFormat": "p99", "refId": "B"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Dispatch attempts by result",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "ops"}, "overrides": []},
+      "targets": [{"expr": "sum by (result) (rate(waypoint_dispatch_attempts_total[5m]))", "legendFormat": "{{result}}", "refId": "A"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "Order state transitions / sec",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "ops"}, "overrides": []},
+      "targets": [{"expr": "sum by (to) (rate(waypoint_orders_state_transitions_total[5m]))", "legendFormat": "{{to}}", "refId": "A"}]
+    },
+    {
+      "type": "stat",
+      "title": "Active WebSocket connections",
+      "gridPos": {"h": 6, "w": 8, "x": 0, "y": 16},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "waypoint_ws_active_connections", "refId": "A"}]
+    },
+    {
+      "type": "stat",
+      "title": "Geo match requests / sec",
+      "gridPos": {"h": 6, "w": 8, "x": 8, "y": 16},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "sum(rate(waypoint_geo_match_requests_total[5m]))", "refId": "A"}]
+    },
+    {
+      "type": "stat",
+      "title": "Stale driver evictions (total)",
+      "gridPos": {"h": 6, "w": 8, "x": 16, "y": 16},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "targets": [{"expr": "waypoint_drivers_stale_evictions_total", "refId": "A"}]
+    }
+  ],
+  "schemaVersion": 39,
+  "tags": ["waypoint", "dispatch"],
+  "templating": {"list": []},
+  "time": {"from": "now-30m", "to": "now"},
+  "timezone": "browser",
+  "title": "Waypoint — Fleet & Dispatch",
+  "uid": "waypoint-fleet",
+  "version": 1
+}

@@ -1,0 +1,194 @@
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  border-color: #1d4357;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background-color: #06131d;
+  background-image: radial-gradient(ellipse at 55% -20%, rgba(27, 75, 96, 0.18), transparent 55%);
+  color: #dce9ef;
+  font-feature-settings: "tnum" 1, "cv01" 1;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(245, 166, 35, 0.3);
+  color: #fff;
+}
+
+*:focus-visible {
+  outline: 2px solid #f5a623;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .panel {
+    @apply border border-line bg-surface/95 shadow-panel;
+  }
+
+  .panel-header {
+    @apply flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3;
+  }
+
+  .label {
+    @apply text-[11px] font-medium tracking-wide text-muted;
+  }
+
+  .field {
+    @apply w-full rounded-[2px] border border-line bg-base/80 px-3 py-2 text-sm text-ink placeholder:text-muted/50 focus:border-signal focus:outline-none;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[2px] border px-3 py-2 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-primary {
+    @apply btn border-signal bg-signal text-base hover:border-signal-bright hover:bg-signal-bright;
+  }
+
+  .btn-ghost {
+    @apply btn border-line bg-transparent text-ink hover:border-muted/60 hover:bg-raised;
+  }
+
+  .btn-danger {
+    @apply btn border-coral/50 bg-transparent text-coral hover:bg-coral/10;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-[2px] border border-line px-2.5 py-1 text-xs text-muted transition-colors hover:border-muted/50 hover:text-ink;
+  }
+
+  .chip-active {
+    @apply border-signal/70 bg-signal/10 text-signal-bright;
+  }
+
+  .table-head {
+    @apply border-b border-line px-3 py-2 text-left text-[11px] font-medium tracking-wide text-muted;
+  }
+
+  .table-cell {
+    @apply border-b border-line-soft px-3 py-2.5 align-middle;
+  }
+
+  .nav-item {
+    @apply flex w-full items-center justify-between rounded-[2px] border border-transparent px-3 py-2 text-left text-sm text-muted transition-colors hover:border-line hover:bg-raised/70 hover:text-ink;
+  }
+
+  .nav-item-active {
+    @apply border-line bg-raised text-ink;
+  }
+}
+
+/* Thin, low-contrast scrollbars keep the dense tables and feed calm. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1d4357 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #1d4357;
+  border-radius: 0;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.waypoint-live-map {
+  z-index: 0;
+  height: min(64vh, 560px);
+  min-height: 380px;
+  width: 100%;
+  background: #0a1d2a;
+}
+
+.waypoint-live-map .leaflet-tile {
+  filter: brightness(0.82) saturate(0.76);
+}
+
+.waypoint-live-map .leaflet-control-attribution,
+.waypoint-live-map .leaflet-control-zoom a {
+  background: rgba(6, 19, 29, 0.9);
+  color: #dce9ef;
+}
+
+.waypoint-live-map .leaflet-control-attribution a {
+  color: #f5a623;
+}
+
+.waypoint-map-icon {
+  border: 0;
+  background: transparent;
+}
+
+.waypoint-driver-pin,
+.waypoint-order-pin {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #06131d;
+  box-shadow: 0 1px 7px #06131d;
+}
+
+.waypoint-driver-pin {
+  border-radius: 50%;
+  color: #06131d;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.waypoint-driver-pin.available { background: #55d6a9; }
+.waypoint-driver-pin.busy { background: #6fb6e0; }
+.waypoint-driver-pin.offline { background: #647f8c; color: #dce9ef; }
+
+.waypoint-order-pin {
+  transform: rotate(45deg);
+  border-color: var(--order-color);
+  background: #06131d;
+}
+
+.waypoint-order-pin span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--order-color);
+}
+
+.waypoint-order-pin.selected {
+  background: var(--order-color);
+}
+
+.waypoint-order-pin.selected span {
+  background: #06131d;
+}

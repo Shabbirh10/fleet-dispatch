@@ -1,0 +1,45 @@
+# Local environment and secrets
+.env
+.env.local
+.env.*.local
+.demo/
+*.pem
+*.key
+!*.example
+
+# Go
+bin/
+dist/
+*.test
+coverage.out
+coverage.html
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+npm-debug.log*
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+terraform.tfvars
+!terraform.tfvars.example
+!backend.tf.example
+
+# Observability
+*.log
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

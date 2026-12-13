@@ -1,0 +1,12 @@
+# Optional remote state. Copy to backend.tf, create the bucket and lock table
+# first, then run `terraform init -migrate-state`.
+#
+# terraform {
+#   backend "s3" {
+#     bucket         = "example-waypoint-terraform-state"
+#     key            = "production/terraform.tfstate"
+#     region         = "us-east-1"
+#     encrypt        = true
+#     dynamodb_table = "waypoint-terraform-locks"
+#   }
+# }

@@ -1,0 +1,48 @@
+# Copy to terraform.tfvars and edit for your account. This file contains no
+# secrets: the database password, JWT key, bootstrap token, and Redis AUTH token
+# are generated and stored in AWS Secrets Manager.
+
+aws_region             = "us-east-1"
+project                = "waypoint"
+environment            = "production"
+availability_zone_count = 3
+vpc_cidr               = "10.40.0.0/16"
+
+# Set to true only for low-cost non-production environments.
+single_nat_gateway = false
+
+# Narrow this before exposing the stack.
+alb_ingress_cidrs = ["0.0.0.0/0"]
+
+# ACM certificate for HTTPS. Leave empty for HTTP-only staging.
+certificate_arn = ""
+
+# The deployed dashboard origin for CORS. Update after the first dashboard deploy.
+dashboard_origin = "https://dispatch.example.com"
+
+# Container image tag pushed to ECR.
+image_tag = "latest"
+
+api_desired_count = 2
+api_min_count     = 2
+api_max_count     = 10
+
+worker_desired_count = 1
+worker_min_count     = 1
+worker_max_count     = 4
+
+db_instance_class        = "db.t4g.medium"
+db_multi_az              = true
+db_deletion_protection   = true
+db_skip_final_snapshot   = false
+db_backup_retention_days = 7
+
+redis_node_type              = "cache.t4g.small"
+redis_num_cache_clusters     = 2
+redis_snapshot_retention_days = 1
+
+alarm_email = "ops@example.com"
+
+tags = {
+  Owner = "platform"
+}
