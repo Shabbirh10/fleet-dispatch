@@ -2,7 +2,8 @@
 
 Fleet dispatch API and operator dashboard. Drivers send GPS pings, dispatchers create orders, and the API assigns the nearest available driver. Tenants are isolated with Postgres row-level security, and live updates go over WebSockets.
 
-![Waypoint](docs/screenshots/dispatch-demo.png)
+![Waypoint demo board](docs/screenshots/dispatch-demo.png)
+![Waypoint case study](docs/screenshots/case-study.png)
 
 Go API + worker, PostgreSQL/PostGIS, Redis, and a Next.js dashboard. Terraform for AWS lives in `infra/terraform`.
 
