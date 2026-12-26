@@ -1,5 +1,7 @@
 # Waypoint
 
+**Live Demo:** [waypoint-dispatch-ten.vercel.app/demo](https://waypoint-dispatch-ten.vercel.app/demo) · **Case Study:** [/case-study](https://waypoint-dispatch-ten.vercel.app/case-study) · **API:** [waypoint-api-62sl.onrender.com/healthz](https://waypoint-api-62sl.onrender.com/healthz) *(free tier — API wakes in ~50s after idle)*
+
 Fleet dispatch API and operator dashboard. Drivers send GPS pings, dispatchers create orders, and the API assigns the nearest available driver. Tenants are isolated with Postgres row-level security, and live updates go over WebSockets.
 
 ![Waypoint demo board](docs/screenshots/dispatch-demo.png)
